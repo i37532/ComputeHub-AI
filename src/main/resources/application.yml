@@ -1,0 +1,53 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: computehub-ai
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:memory}
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration
+      - com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+      - org.springframework.ai.vectorstore.pgvector.autoconfigure.PgVectorStoreAutoConfiguration
+
+computehub:
+  infra:
+    mode: memory
+  agent:
+    max-steps: 8
+    tool-timeout-ms: 20000
+    tool-max-retries: 2
+    tool-retry-base-delay-ms: 200
+    circuit-failure-threshold: 3
+    circuit-open-duration-ms: 60000
+  memory:
+    window-size: 6
+    compress-threshold: 8
+    compress-token-threshold: 900
+  tool-router:
+    default-top-k: 4
+    rrf-k: 60
+  rag:
+    default-top-k: 5
+    rrf-k: 40
+  quota:
+    l1-max-size: 2000
+    l1-ttl-seconds: 30
+    l2-ttl-seconds: 300
+    l2-null-ttl-seconds: 60
+    delayed-double-delete-ms: 500
+    cache-evict-channel: computehub:cache:evict
+    claim-topic: computehub.quota.claim
+    compensation-max-retries: 3

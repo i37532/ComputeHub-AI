@@ -1,0 +1,14 @@
+spring:
+  ai:
+    openai:
+      base-url: ${OPENAI_BASE_URL:https://open.bigmodel.cn/api/paas}
+      chat:
+        completions-path: ${OPENAI_COMPLETIONS_PATH:/v4/chat/completions}
+        options:
+          model: ${OPENAI_CHAT_MODEL:glm-4-flash}
+          temperature: 0.1
+      embedding:
+        embeddings-path: ${OPENAI_EMBEDDINGS_PATH:/v4/embeddings}
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:embedding-3}
+          dimensions: 256
